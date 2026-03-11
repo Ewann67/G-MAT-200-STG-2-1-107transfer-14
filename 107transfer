@@ -2,6 +2,14 @@
 
 import sys
 
+USAGE = """USAGE
+    ./107transfer [num den]+
+
+DESCRIPTION
+    num     polynomial numerator defined by its coefficients
+    den     polynomial denominator defined by its coefficients
+"""
+
 def parse_poly(poly_str):
     try:
         return [float(x) for x in poly_str.split("*")]
@@ -24,6 +32,9 @@ def transfer(num, den, x):
     return numerator / denominator
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] == "-h":
+        print(USAGE, end="")
+        return 0
     if len(sys.argv) < 3 or len(sys.argv) % 2 == 0:
         sys.exit(84)
 
